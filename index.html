@@ -3,434 +3,494 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Luka Ribeiro Da Costa | Coordinateur SI & Réseaux</title>
-    <!-- Police moderne pour l'interface + Police technique pour le terminal -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <title>Luka Ribeiro Da Costa — Coordinateur des Systèmes d'Information</title>
+    <meta name="description" content="Portfolio professionnel de Luka Ribeiro Da Costa, Coordinateur des Systèmes d'Information en alternance et étudiant en BTS SIO option SISR.">
+    <!-- Polices professionnelles : Plus Jakarta Sans (Texte & Titres) + JetBrains Mono (Tags techniques) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- ==========================================
-         BARRE DE NAVIGATION SUPÉRIEURE (STYLE NOC)
-    =========================================== -->
-    <header class="navbar">
-        <div class="nav-brand">
-            <span class="status-dot"></span>
-            <span class="brand-text">LUKA.RDC // <span class="accent-gold">SI_COORDINATOR</span></span>
-        </div>
+    <!-- =================================================================
+         BARRE DE NAVIGATION (COMPATIBLE PC FIXE, PORTABLE & TÉLÉPHONE)
+    ================================================================== -->
+    <header class="site-header">
+        <div class="container nav-container">
+            <a href="#accueil" class="brand">
+                <span class="brand-dot"></span>
+                <span class="brand-name">Luka Ribeiro Da Costa</span>
+            </a>
 
-        <nav class="nav-links">
-            <a href="#dashboard">Dashboard</a>
-            <a href="#topologie">Topologie SI</a>
-            <a href="#missions">Missions Renault</a>
-            <a href="#projets">Projets E4/E5</a>
-            <a href="#parcours">Parcours</a>
-            <!-- 🔗 [LIEN À REMPLACER] : Lien vers ta future page de veille technologique -->
-            <a href="veille.html" class="nav-highlight">Veille Tech</a>
-        </nav>
+            <!-- Navigation principale -->
+            <nav class="nav-menu" id="nav-menu">
+                <a href="#expertise" class="nav-link">Domaines d'intervention</a>
+                <a href="#missions" class="nav-link">Missions SI</a>
+                <a href="#realisations" class="nav-link">Réalisations</a>
+                <a href="#parcours" class="nav-link">Parcours</a>
+                <!-- 🔗 [LIEN À REMPLACER] : Lien vers ta page de veille technologique -->
+                <a href="veille.html" class="nav-link nav-link-accent">Veille Technologique</a>
+                
+                <!-- Actions visibles uniquement dans le menu déroulant sur téléphone -->
+                <div class="nav-mobile-cta">
+                    <!-- 🔗 [LIEN À REMPLACER] : Nom de ton fichier CV en PDF -->
+                    <a href="CV_Luka_Ribeiro.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-full">Consulter le CV (PDF)</a>
+                </div>
+            </nav>
 
-        <div class="nav-actions">
-            <!-- Bouton pour changer entre Mode Sombre (Cyber) et Mode Clair (RH/Pro) -->
-            <button id="theme-toggle" class="btn-icon" title="Changer de thème (Sombre / Clair)">
-                🌓 Thème
-            </button>
-            <!-- 🔗 [LIEN À REMPLACER] : Mets le nom exact de ton fichier CV en PDF -->
-            <a href="CV_Luka_Ribeiro.pdf" target="_blank" class="btn-primary">Télécharger CV</a>
+            <!-- Boutons d'action à droite (Thème Sombre/Clair + CV + Menu Hamburger Mobile) -->
+            <div class="nav-actions">
+                <button type="button" id="theme-toggle" class="theme-btn" aria-label="Basculer entre le mode sombre et le mode clair" title="Changer d'apparence (Sombre / Clair)">
+                    <!-- Icône Soleil (affichée en mode sombre pour passer au clair) -->
+                    <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <!-- Icône Lune (affichée en mode clair pour passer au sombre) -->
+                    <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <span class="theme-label" id="theme-label">Clair</span>
+                </button>
+
+                <!-- 🔗 [LIEN À REMPLACER] : Nom exact de ton fichier CV en PDF -->
+                <a href="CV_Luka_Ribeiro.pdf" target="_blank" rel="noopener" class="btn btn-primary nav-cv-desktop">
+                    <span>CV (PDF)</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
+                </a>
+
+                <!-- Bouton Menu Hamburger (uniquement sur mobile et tablette) -->
+                <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Ouvrir le menu">
+                    <svg class="icon-menu" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
+            </div>
         </div>
     </header>
 
-    <main class="container">
+    <main>
 
-        <!-- ==========================================
-             SECTION 1 : BENTO GRID (PROFIL + TERMINAL)
-        =========================================== -->
-        <section id="dashboard" class="bento-hero">
-            
-            <!-- Carte Principale : Présentation & KPIs -->
-            <div class="bento-card hero-profile">
-                <div class="badge-container">
-                    <span class="badge badge-gold">Alternance Groupe Renault</span>
-                    <span class="badge badge-cyan">BTS SIO - Option SISR</span>
+        <!-- =================================================================
+             SECTION 1 : EN-TÊTE / PROFIL PROFESSIONNEL (HERO)
+        ================================================================== -->
+        <section id="accueil" class="hero-section">
+            <div class="container">
+                <div class="hero-meta">
+                    <span class="meta-pill">Coordinateur des Systèmes d'Information • Groupe Renault</span>
+                    <span class="meta-pill meta-pill-subtle">BTS SIO — Spécialité SISR</span>
                 </div>
 
-                <h1>Luka Ribeiro Da Costa</h1>
-                <h2 class="hero-subtitle">Coordinateur des Systèmes d'Information</h2>
+                <!-- 🔴 [À MODIFIER SI BESOIN] : Titre principal et présentation sobre pour LinkedIn -->
+                <h1 class="hero-title">
+                    Infrastructure réseau, administration système et maintien en condition opérationnelle.
+                </h1>
 
-                <!-- 🔴 [À MODIFIER - RGPD OK] : Insère ta présentation personnelle ci-dessous -->
-                <p class="hero-description">
-                    Spécialisé dans l'administration des systèmes, la sécurité des réseaux et le pilotage d'infrastructures multisites. J'assure actuellement le maintien en conditions opérationnelles (MCO), la gestion de parc et l'accompagnement des utilisateurs sur un périmètre de 3 concessions automobiles.
+                <p class="hero-lead">
+                    <!-- 🔴 [À MODIFIER] : Tu pourras personnaliser ton texte d'introduction ici -->
+                    En alternance au sein du Groupe Renault, j'interviens sur un périmètre multisite en coordination avec la DSI centrale et le RSI Plaque. J'assure la continuité de service des infrastructures locales, la gestion du cycle de vie des équipements et des identités, ainsi que l'accompagnement technique des métiers.
                 </p>
 
-                <!-- Indicateurs clés (KPIs) très appréciés sur LinkedIn -->
-                <div class="kpi-grid">
-                    <div class="kpi-box">
-                        <span class="kpi-number">3</span>
-                        <span class="kpi-label">Concessions Gérées (LAN/WAN)</span>
-                    </div>
-                    <div class="kpi-box">
-                        <span class="kpi-number">N2</span>
-                        <span class="kpi-label">Support & Pilotage Prestataires</span>
-                    </div>
-                    <div class="kpi-box">
-                        <span class="kpi-number">100%</span>
-                        <span class="kpi-label">Contrôle Cohérence & Sécurité</span>
-                    </div>
+                <!-- 🔗 [LIENS À REMPLACER] : 100% conforme RGPD (Uniquement LinkedIn, GitHub et CV) -->
+                <div class="hero-actions">
+                    <a href="https://www.linkedin.com/in/TON-PROFIL-ICI" target="_blank" rel="noopener" class="btn btn-primary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                        <span>Profil LinkedIn</span>
+                    </a>
+                    <a href="https://github.com/TON-PSEUDO-ICI" target="_blank" rel="noopener" class="btn btn-secondary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                        <span>GitHub</span>
+                    </a>
+                    <a href="#realisations" class="btn btn-ghost">Explorer les réalisations ↓</a>
                 </div>
 
-                <!-- 🔗 [LIENS À REMPLACER] : Tes liens de réseaux pro et contact -->
-                <div class="hero-buttons">
-                    <a href="https://www.linkedin.com/in/TON-PROFIL-ICI" target="_blank" class="btn-primary">Me contacter via LinkedIn ↗</a>
-                    <a href="https://github.com/TON-PSEUDO-ICI" target="_blank" class="btn-secondary">Mon GitHub ↗</a>
+                <!-- Bandeau synthétique factuel (sans faux chiffres) -->
+                <div class="Quick-facts">
+                    <div class="fact-item">
+                        <span class="fact-label">Périmètre opérationnel</span>
+                        <span class="fact-value">Établissements multisites (LAN / WAN / ToIP)</span>
+                    </div>
+                    <div class="fact-item">
+                        <span class="fact-label">Environnement Système & Réseau</span>
+                        <span class="fact-value">Windows Server, AD DS, GPO, Cisco, OSPF, IPFire</span>
+                    </div>
+                    <div class="fact-item">
+                        <span class="fact-label">Gestion de Parc & ITSM</span>
+                        <span class="fact-value">PSSoft, GLPI, Masterisation & Flotte mobile</span>
+                    </div>
                 </div>
             </div>
-
-            <!-- Carte Droite : Terminal Interactif (CLI) -->
-            <div class="bento-card terminal-card">
-                <div class="terminal-header">
-                    <div class="terminal-dots">
-                        <span class="dot red"></span>
-                        <span class="dot yellow"></span>
-                        <span class="dot green"></span>
-                    </div>
-                    <span class="terminal-title">bash — luka@renault-si-noc:~</span>
-                </div>
-
-                <div id="terminal-output" class="terminal-body">
-                    <p class="cmd-system">Bienvenue sur le terminal d'administration de Luka RDC.</p>
-                    <p class="cmd-system">Tapez <span class="accent-cyan">'help'</span> ou cliquez sur une commande ci-dessous :</p>
-                </div>
-
-                <div class="terminal-input-line">
-                    <span class="prompt">luka@si-noc:~$</span>
-                    <input type="text" id="terminal-input" placeholder="Entrez une commande (help, whoami, skills...)" autocomplete="off">
-                </div>
-
-                <!-- Boutons rapides pour les recruteurs RH qui ne tapent pas au clavier -->
-                <div class="terminal-shortcuts">
-                    <button onclick="executeCommand('whoami')">whoami</button>
-                    <button onclick="executeCommand('skills')">skills</button>
-                    <button onclick="executeCommand('renault')">renault</button>
-                    <button onclick="executeCommand('clear')">clear</button>
-                </div>
-            </div>
-
         </section>
 
-        <!-- ==========================================
-             SECTION 2 : TOPOLOGIE RÉSEAU INTERACTIVE
-        =========================================== -->
-        <section id="topologie" class="section-block">
-            <div class="section-header">
-                <div>
-                    <span class="section-tag">// ARCHITECTURE & CARTOGRAPHIE SI</span>
-                    <h3>Topologie Interactive de mon Périmètre</h3>
-                </div>
-                <p class="section-hint">👉 Cliquez sur un élément du réseau pour inspecter mes actions techniques</p>
-            </div>
-
-            <div class="topology-container">
-                <!-- Schéma visuel à gauche -->
-                <div class="bento-card topology-map">
-                    <div class="topo-level">
-                        <button class="topo-node active" data-node="firewall" onclick="selectNode('firewall', this)">
-                            <span class="node-icon">🛡️</span>
-                            <span class="node-title">Sécurité & Pare-feu</span>
-                            <span class="node-sub">IPFire / Politiques SI</span>
-                        </button>
+        <!-- =================================================================
+             SECTION 2 : DOMAINES D'INTERVENTION (COMPÉTENCES STRUCTURÉES)
+        ================================================================== -->
+        <section id="expertise" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <span class="section-eyebrow">01 / COMPÉTENCES TECHNIQUES & MÉTIERS</span>
+                        <h2 class="section-title">Domaines d'intervention</h2>
                     </div>
-
-                    <div class="topo-connector-vertical"></div>
-
-                    <div class="topo-level">
-                        <button class="topo-node" data-node="coeur" onclick="selectNode('coeur', this)">
-                            <span class="node-icon">🖧</span>
-                            <span class="node-title">Cœur de Réseau & WAN</span>
-                            <span class="node-sub">Routage OSPF / Inter-VLAN</span>
-                        </button>
-                    </div>
-
-                    <div class="topo-connector-vertical"></div>
-
-                    <div class="topo-level topo-grid-3">
-                        <button class="topo-node" data-node="ad" onclick="selectNode('ad', this)">
-                            <span class="node-icon">🖥️</span>
-                            <span class="node-title">Serveurs & AD</span>
-                            <span class="node-sub">GPO / DHCP / Droits</span>
-                        </button>
-
-                        <button class="topo-node" data-node="concessions" onclick="selectNode('concessions', this)">
-                            <span class="node-icon">🏢</span>
-                            <span class="node-title">3 Concessions Renault</span>
-                            <span class="node-sub">Locaux Tech / LAN / ToIP</span>
-                        </button>
-
-                        <button class="topo-node" data-node="parc" onclick="selectNode('parc', this)">
-                            <span class="node-icon">💻</span>
-                            <span class="node-title">Parc & Mobilité</span>
-                            <span class="node-sub">PSSoft / GLPI / Masters</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Panneau de détails à droite (mis à jour dynamiquement via script.js) -->
-                <div class="bento-card topology-details">
-                    <span id="topo-badge" class="badge badge-cyan">ZONE SÉCURITÉ</span>
-                    <h4 id="topo-title">Sécurité & Pare-feu (IPFire)</h4>
-                    <p id="topo-desc">
-                        Filtrage des flux réseau, segmentation et veille au strict respect des règles de sécurité informatique et de la déontologie sur l'ensemble du périmètre.
+                    <p class="section-subtitle">
+                        Architecture réseau, administration système et gouvernance locale des systèmes d'information.
                     </p>
-                    <div class="topo-meta">
-                        <h5>Actions & Protocoles associés :</h5>
-                        <ul id="topo-list">
-                            <li>Déploiement et configuration de pare-feu IPFire</li>
-                            <li>Contrôle de cohérence des accès utilisateurs métier par métier</li>
-                            <li>Application des consignes de sécurité sur site</li>
+                </div>
+
+                <div class="bento-grid-4">
+                    <!-- Pilier 1 -->
+                    <article class="surface-card spotlight-card">
+                        <div class="card-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+                        </div>
+                        <h3>Administration Système</h3>
+                        <p>Gestion des services d'annuaire Active Directory, déploiement de stratégies de groupe (GPO), attribution d'adresses IP (DHCP) et maintien des serveurs.</p>
+                        <div class="tag-list">
+                            <span>Windows Server</span><span>AD DS</span><span>GPO</span><span>DHCP</span><span>Linux</span>
+                        </div>
+                    </article>
+
+                    <!-- Pilier 2 -->
+                    <article class="surface-card spotlight-card">
+                        <div class="card-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                        </div>
+                        <h3>Réseau & Sécurité</h3>
+                        <p>Segmentation logique en VLANs, routage dynamique inter-VLAN (OSPF), filtrage périmétrique sur pare-feu IPFire et maintien des locaux techniques.</p>
+                        <div class="tag-list">
+                            <span>VLAN 802.1Q</span><span>OSPF</span><span>IPFire</span><span>LAN / WAN</span>
+                        </div>
+                    </article>
+
+                    <!-- Pilier 3 -->
+                    <article class="surface-card spotlight-card">
+                        <div class="card-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><polyline points="17 11 19 13 23 9"></polyline></svg>
+                        </div>
+                        <h3>Parc, Support N2 & Identités</h3>
+                        <p>Administration du patrimoine informatique (PSSoft, GLPI), gestion des entrées/sorties (Onboarding/Offboarding) et revues des habilitations métiers.</p>
+                        <div class="tag-list">
+                            <span>PSSoft</span><span>GLPI</span><span>IAM</span><span>Masterisation</span>
+                        </div>
+                    </article>
+
+                    <!-- Pilier 4 -->
+                    <article class="surface-card spotlight-card">
+                        <div class="card-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                        </div>
+                        <h3>Conception Web & Polyvalence</h3>
+                        <p>Développement d'applications web dynamiques reliées à une base de données relationnelle et mise en service d'environnements serveurs locaux.</p>
+                        <div class="tag-list">
+                            <span>PHP</span><span>SQL</span><span>JavaScript</span><span>HTML / CSS</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SECTION 3 : MISSIONS EN ENTREPRISE (CADRE RENAULT)
+        ================================================================== -->
+        <section id="missions" class="section section-alt">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <span class="section-eyebrow">02 / RESPONSABILITÉS EN ENTREPRISE</span>
+                        <h2 class="section-title">Coordination des Systèmes d'Information</h2>
+                    </div>
+                    <p class="section-subtitle">
+                        Synthèse structurée de mes attributions opérationnelles et fonctionnelles au sein du Groupe Renault.
+                    </p>
+                </div>
+
+                <!-- 🔴 [À MODIFIER SI BESOIN] : Reformulation professionnelle de ta fiche de poste -->
+                <div class="missions-matrix">
+                    <div class="surface-card mission-block spotlight-card">
+                        <div class="mission-header">
+                            <span class="mission-index">A</span>
+                            <h3>Maintien des infrastructures LAN / WAN & Locaux techniques</h3>
+                        </div>
+                        <ul class="clean-list">
+                            <li>Participation aux interventions de dépannage et d'évolution sur les réseaux LAN et WAN en liaison avec les équipes centrales de la DSI, les prestataires désignés et l'opérateur télécom.</li>
+                            <li>Création et maintien à jour de la cartographie technique et fonctionnelle du système d'information sur le périmètre.</li>
+                            <li>Veille au respect de la bonne tenue et de la sécurité des locaux techniques informatiques (câblage, brassage, propreté).</li>
+                        </ul>
+                    </div>
+
+                    <div class="surface-card mission-block spotlight-card">
+                        <div class="mission-header">
+                            <span class="mission-index">B</span>
+                            <h3>Assistance N2, Gestion de parc & Déploiements</h3>
+                        </div>
+                        <ul class="clean-list">
+                            <li>Prise en charge de l'assistance technique de niveau 2 et déclenchement des interventions prestataires dans le respect des délais contractuels.</li>
+                            <li>Tenue de la base de Gestion de Parc (PSSoft), suivi du bon fonctionnement des postes et équipements téléphoniques, et gestion des réceptions administratives.</li>
+                            <li>Exécution des actions nécessaires aux déploiements d'applications, campagnes de masterisation de postes et renouvellement de la téléphonie mobile.</li>
+                        </ul>
+                    </div>
+
+                    <div class="surface-card mission-block spotlight-card">
+                        <div class="mission-header">
+                            <span class="mission-index">C</span>
+                            <h3>Gestion des accès, Cycle de vie & Conformité sécurité</h3>
+                        </div>
+                        <ul class="clean-list">
+                            <li>Gestion des entrées et sorties des collaborateurs (Onboarding / Offboarding) et remontée des informations auprès de la DSI.</li>
+                            <li>Administration des droits d'accès aux différents SI nécessaires aux utilisateurs métier par métier, accompagnée de contrôles de cohérence réguliers.</li>
+                            <li>Veille au respect des règles de sécurité informatique et de la déontologie d'utilisation des outils distribués et centraux.</li>
+                        </ul>
+                    </div>
+
+                    <div class="surface-card mission-block spotlight-card">
+                        <div class="mission-header">
+                            <span class="mission-index">D</span>
+                            <h3>Pilotage local, Analyse de besoins & Reporting</h3>
+                        </div>
+                        <ul class="clean-list">
+                            <li>Premier niveau d'analyse des expressions de besoins locaux et d'études d'opportunité avant remontée au RSI Plaque.</li>
+                            <li>Participation au Comité de Direction (Codir) des établissements pour informer les responsables sur les sujets informatiques.</li>
+                            <li>Réalisation du reporting hebdomadaire d'activité auprès du Responsable des Systèmes d'Information (RSI) Plaque.</li>
                         </ul>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ==========================================
-             SECTION 3 : MISSIONS ENTREPRISE (RENAULT)
-        =========================================== -->
-        <section id="missions" class="section-block">
-            <div class="section-header">
-                <div>
-                    <span class="section-tag">// ALTERNANCE COORDINATEUR SI</span>
-                    <h3>Pôles de Responsabilités en Entreprise</h3>
-                </div>
-            </div>
-
-            <!-- 🔴 [À MODIFIER SI BESOIN] : Synthèse structurée de ta fiche de poste -->
-            <div class="missions-grid">
-                <div class="bento-card mission-card">
-                    <div class="mission-icon">🌐</div>
-                    <h4>Infrastructure LAN / WAN & Locaux</h4>
-                    <ul>
-                        <li>Assistance à la DSI sur les réseaux LAN/WAN en liaison avec la DSI centrale, les prestataires et l'opérateur télécom.</li>
-                        <li>Création et maintien à jour de la cartographie technique et fonctionnelle du SI sur les 3 concessions.</li>
-                        <li>Garant de la bonne tenue des locaux techniques (câblage, brassage, sécurité physique).</li>
-                    </ul>
+        <!-- =================================================================
+             SECTION 4 : RÉALISATIONS & PROJETS (E4 / E5 / POLYVALENCE)
+        ================================================================== -->
+        <section id="realisations" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <span class="section-eyebrow">03 / DOSSIERS TECHNIQUES & RÉALISATIONS</span>
+                        <h2 class="section-title">Projets & Situations Professionnelles</h2>
+                    </div>
+                    <!-- 🔗 [LIEN À REMPLACER QUAND PRÊT] : Ton tableau de synthèse E4 officiel -->
+                    <a href="Tableau_Synthese_E4.pdf" target="_blank" rel="noopener" class="btn btn-secondary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                        <span>Tableau de Synthèse E4 (En cours)</span>
+                    </a>
                 </div>
 
-                <div class="bento-card mission-card">
-                    <div class="mission-icon">🛠️</div>
-                    <h4>Support N2, Parc & Téléphonie</h4>
-                    <ul>
-                        <li>Assistance de niveau 2 et pilotage des prestataires dans le respect des délais contractuels (SLA).</li>
-                        <li>Administration de la base de Gestion de Parc (PSSoft) et réceptions administratives des matériels.</li>
-                        <li>Gestion du réseau téléphonique (maintenance, dépannage, ajout de points) et campagnes de déploiement (postes, smartphones).</li>
-                    </ul>
+                <!-- Filtres sobres par contexte / épreuve -->
+                <div class="filter-bar" role="tablist" aria-label="Filtrer les réalisations">
+                    <button type="button" class="filter-pill active" onclick="filterProjects('all', this)">Toutes les réalisations</button>
+                    <button type="button" class="filter-pill" onclick="filterProjects('entreprise', this)">Entreprise • Renault</button>
+                    <button type="button" class="filter-pill" onclick="filterProjects('e5', this)">Infrastructure & Réseau (E5)</button>
+                    <button type="button" class="filter-pill" onclick="filterProjects('e4', this)">Système & Parc (E4)</button>
+                    <button type="button" class="filter-pill" onclick="filterProjects('slam', this)">Développement Web (SLAM)</button>
                 </div>
 
-                <div class="bento-card mission-card">
-                    <div class="mission-icon">🔐</div>
-                    <h4>Sécurité, Habilitations & Cycle de Vie</h4>
-                    <ul>
-                        <li>Gestion complète de l'Onboarding et de l'Offboarding (entrées/sorties des collaborateurs et remontée DSI).</li>
-                        <li>Gestion des droits d'accès aux différents SI métier par métier et contrôles de cohérence réguliers.</li>
-                        <li>Garant de la déontologie d'utilisation de l'informatique et du respect des règles de sécurité.</li>
-                    </ul>
-                </div>
+                <!-- Grille des 7 réalisations -->
+                <div class="projects-grid">
 
-                <div class="bento-card mission-card">
-                    <div class="mission-icon">📊</div>
-                    <h4>Gouvernance SI & Reporting</h4>
-                    <ul>
-                        <li>Participation au Codir (Comité de Direction) des établissements pour informer sur les sujets IT.</li>
-                        <li>Premier niveau d'analyse des expressions de besoins locaux et études d'opportunité.</li>
-                        <li>Reporting hebdomadaire auprès du Responsable des Systèmes d'Information (RSI) Plaque.</li>
-                    </ul>
+                    <!-- RÉALISATION 1 -->
+                    <article class="surface-card project-card spotlight-card" data-category="entreprise e4" onclick="openDrawer('prj1')">
+                        <div class="project-card-body">
+                            <div class="project-meta">
+                                <span class="context-tag">Entreprise • Renault</span>
+                                <span class="exam-tag">E4</span>
+                            </div>
+                            <h3>Gouvernance du parc informatique & Cycle de vie des identités</h3>
+                            <p>Tenue du référentiel de parc sous PSSoft, pilotage des processus d'Onboarding/Offboarding et revues de cohérence des habilitations et matériels attribués.</p>
+                        </div>
+                        <div class="project-card-footer">
+                            <div class="tag-list">
+                                <span>PSSoft</span><span>IAM</span><span>Conformité</span>
+                            </div>
+                            <span class="project-link">Consulter le dossier →</span>
+                        </div>
+                    </article>
+
+                    <!-- RÉALISATION 2 -->
+                    <article class="surface-card project-card spotlight-card" data-category="entreprise e4" onclick="openDrawer('prj2')">
+                        <div class="project-card-body">
+                            <div class="project-meta">
+                                <span class="context-tag">Entreprise • Renault</span>
+                                <span class="exam-tag">E4</span>
+                            </div>
+                            <h3>Campagne de masterisation de postes & Renouvellement mobile</h3>
+                            <p>Préparation et déploiement d'images systèmes standardisées sur les postes de travail et renouvellement de la flotte de smartphones professionnels.</p>
+                        </div>
+                        <div class="project-card-footer">
+                            <div class="tag-list">
+                                <span>Masterisation</span><span>Déploiement</span><span>Flotte Mobile</span>
+                            </div>
+                            <span class="project-link">Consulter le dossier →</span>
+                        </div>
+                    </article>
+
+                    <!-- RÉALISATION 3 -->
+                    <article class="surface-card project-card spotlight-card" data-category="e4 e5" onclick="openDrawer('prj3')">
+                        <div class="project-card-body">
+                            <div class="project-meta">
+                                <span class="context-tag">Environnement Lab / École</span>
+                                <span class="exam-tag">E4 & E5</span>
+                            </div>
+                            <h3>Déploiement Active Directory, GPO & Service DHCP</h3>
+                            <p>Mise en œuvre d'un contrôleur de domaine Windows Server, structuration de l'annuaire, sécurisation des postes par GPO et adressage dynamique DHCP.</p>
+                        </div>
+                        <div class="project-card-footer">
+                            <div class="tag-list">
+                                <span>Windows Server</span><span>AD DS / GPO</span><span>DHCP</span>
+                            </div>
+                            <span class="project-link">Consulter le dossier →</span>
+                        </div>
+                    </article>
+
+                    <!-- RÉALISATION 4 -->
+                    <article class="surface-card project-card spotlight-card" data-category="e5" onclick="openDrawer('prj4')">
+                        <div class="project-card-body">
+                            <div class="project-meta">
+                                <span class="context-tag">Environnement Lab / École</span>
+                                <span class="exam-tag">E5</span>
+                            </div>
+                            <h3>Segmentation VLAN & Routage dynamique OSPF</h3>
+                            <p>Conception d'une architecture réseau segmentée en VLANs (802.1Q) et mise en place du routage dynamique inter-VLAN via le protocole OSPF.</p>
+                        </div>
+                        <div class="project-card-footer">
+                            <div class="tag-list">
+                                <span>Cisco</span><span>VLAN 802.1Q</span><span>OSPF</span>
+                            </div>
+                            <span class="project-link">Consulter le dossier →</span>
+                        </div>
+                    </article>
+
+                    <!-- RÉALISATION 5 -->
+                    <article class="surface-card project-card spotlight-card" data-category="e5" onclick="openDrawer('prj5')">
+                        <div class="project-card-body">
+                            <div class="project-meta">
+                                <span class="context-tag">Environnement Lab / École</span>
+                                <span class="exam-tag">E5 Cyber</span>
+                            </div>
+                            <h3>Filtrage périmétrique & Sécurisation réseau sous IPFire</h3>
+                            <p>Déploiement d'un pare-feu IPFire, isolation des zones réseau (WAN / LAN) et application d'une politique de filtrage basée sur le moindre privilège.</p>
+                        </div>
+                        <div class="project-card-footer">
+                            <div class="tag-list">
+                                <span>IPFire</span><span>Firewalling</span><span>NAT / Logs</span>
+                            </div>
+                            <span class="project-link">Consulter le dossier →</span>
+                        </div>
+                    </article>
+
+                    <!-- RÉALISATION 6 -->
+                    <article class="surface-card project-card spotlight-card" data-category="e4" onclick="openDrawer('prj6')">
+                        <div class="project-card-body">
+                            <div class="project-meta">
+                                <span class="context-tag">Environnement Lab / École</span>
+                                <span class="exam-tag">E4</span>
+                            </div>
+                            <h3>Mise en place d'une plateforme ITSM & Ticketing sous GLPI</h3>
+                            <p>Installation d'un serveur GLPI pour centraliser l'inventaire matériel/logiciel et structurer le traitement des demandes d'assistance (N1/N2).</p>
+                        </div>
+                        <div class="project-card-footer">
+                            <div class="tag-list">
+                                <span>GLPI</span><span>Linux</span><span>ITSM / ITIL</span>
+                            </div>
+                            <span class="project-link">Consulter le dossier →</span>
+                        </div>
+                    </article>
+
+                    <!-- RÉALISATION 7 : PROJET LEBONCOIN (POLYVALENCE SLAM) -->
+                    <article class="surface-card project-card spotlight-card" data-category="e4 slam" onclick="openDrawer('prj7')">
+                        <div class="project-card-body">
+                            <div class="project-meta">
+                                <span class="context-tag">Projet Applicatif Web</span>
+                                <span class="exam-tag">E4 • Polyvalence SLAM</span>
+                            </div>
+                            <h3>Conception & Hébergement d'une plateforme d'annonces web</h3>
+                            <p>Développement d'une application web dynamique (type Leboncoin) intégrant authentification utilisateur, gestion d'annonces et base de données relationnelle.</p>
+                        </div>
+                        <div class="project-card-footer">
+                            <div class="tag-list">
+                                <span>PHP / SQL</span><span>JavaScript</span><span>HTML / CSS</span>
+                            </div>
+                            <span class="project-link">Consulter le dossier →</span>
+                        </div>
+                    </article>
+
+                    <!-- 🟢 [POUR AJOUTER UN PROJET PLUS TARD] :
+                         Duplique un bloc <article class="surface-card project-card"...> ci-dessus,
+                         change openDrawer('prj8') et ajoute les textes de 'prj8' dans script.js -->
+
                 </div>
             </div>
         </section>
 
-        <!-- ==========================================
-             SECTION 4 : PROJETS E4 & E5 (AVEC FILTRES)
-        =========================================== -->
-        <section id="projets" class="section-block">
-            <div class="section-header">
-                <div>
-                    <span class="section-tag">// RÉALISATIONS TECHNIQUES</span>
-                    <h3>Projets & Situations Professionnelles (E4 / E5)</h3>
-                </div>
-                <!-- 🔗 [LIEN À REMPLACER QUAND PRÊT] : Ton futur tableau de synthèse PDF -->
-                <a href="Tableau_Synthese_E4.pdf" target="_blank" class="btn-gold">
-                    📄 Tableau de Synthèse E4 (En cours d'acquisition)
-                </a>
-            </div>
-
-            <!-- Barre de filtres dynamiques -->
-            <div class="filter-bar">
-                <button class="filter-btn active" onclick="filterProjects('all', this)">Tous les projets</button>
-                <button class="filter-btn" onclick="filterProjects('entreprise', this)">🏢 Entreprise (Renault)</button>
-                <button class="filter-btn" onclick="filterProjects('ecole', this)">🎓 École & Homelab</button>
-                <button class="filter-btn" onclick="filterProjects('e4', this)">📋 Épreuve E4 (Parc & Services)</button>
-                <button class="filter-btn" onclick="filterProjects('e5', this)">🛡️ Épreuve E5 (Infra & Cyber)</button>
-                <!-- 🟢 NOUVEAU FILTRE SLAM / DEV WEB -->
-                <button class="filter-btn" onclick="filterProjects('slam', this)">💻 Dev Web & SLAM</button>
-            </div>
-
-            <!-- Grille des cartes de projets -->
-            <div class="projects-grid">
-
-                <!-- PROJET 1 -->
-                <div class="bento-card project-card" data-category="entreprise e4">
-                    <div class="project-top">
-                        <span class="badge badge-gold">Renault (3 Concessions)</span>
-                        <span class="badge badge-outline">Épreuve E4</span>
-                    </div>
-                    <h4>Administration de Parc & Cycle de Vie (PSSoft)</h4>
-                    <p>Gestion complète de l'inventaire matériel/logiciel, processus d'Onboarding/Offboarding et contrôle de cohérence des habilitations utilisateurs.</p>
-                    <div class="tech-tags">
-                        <span>PSSoft</span><span>IAM / Droits</span><span>Audit Parc</span>
-                    </div>
-                    <button class="btn-card" onclick="openProjectModal('prj1')">Voir les détails & preuves →</button>
-                </div>
-
-                <!-- PROJET 2 -->
-                <div class="bento-card project-card" data-category="entreprise e4">
-                    <div class="project-top">
-                        <span class="badge badge-gold">Renault</span>
-                        <span class="badge badge-outline">Épreuve E4</span>
-                    </div>
-                    <h4>Campagne de Masterisation & Flotte Mobile</h4>
-                    <p>Déploiement massif d'images systèmes standardisées sur les postes clients et renouvellement complet de la flotte de smartphones collaborateurs.</p>
-                    <div class="tech-tags">
-                        <span>Masterisation</span><span>Déploiement</span><span>Mobilité</span>
-                    </div>
-                    <button class="btn-card" onclick="openProjectModal('prj2')">Voir les détails & preuves →</button>
-                </div>
-
-                <!-- PROJET 3 -->
-                <div class="bento-card project-card" data-category="ecole e4 e5">
-                    <div class="project-top">
-                        <span class="badge badge-cyan">École / Lab</span>
-                        <span class="badge badge-outline">E4 & E5</span>
-                    </div>
-                    <h4>Infrastructure Active Directory, GPO & DHCP</h4>
-                    <p>Mise en place d'un contrôleur de domaine Windows Server, structuration des OU, durcissement par GPO et distribution IP automatique via DHCP.</p>
-                    <div class="tech-tags">
-                        <span>Windows Server</span><span>AD DS / GPO</span><span>DHCP</span>
-                    </div>
-                    <button class="btn-card" onclick="openProjectModal('prj3')">Voir les détails & preuves →</button>
-                </div>
-
-                <!-- PROJET 4 -->
-                <div class="bento-card project-card" data-category="ecole e5">
-                    <div class="project-top">
-                        <span class="badge badge-cyan">École / Lab</span>
-                        <span class="badge badge-outline">Épreuve E5</span>
-                    </div>
-                    <h4>Architecture Réseau : Routage Inter-VLAN & OSPF</h4>
-                    <p>Segmentation logique d'un réseau d'entreprise en VLANs et implémentation du routage dynamique OSPF pour assurer la haute disponibilité.</p>
-                    <div class="tech-tags">
-                        <span>Cisco</span><span>VLAN (802.1Q)</span><span>OSPF</span>
-                    </div>
-                    <button class="btn-card" onclick="openProjectModal('prj4')">Voir les détails & preuves →</button>
-                </div>
-
-                <!-- PROJET 5 -->
-                <div class="bento-card project-card" data-category="ecole e5">
-                    <div class="project-top">
-                        <span class="badge badge-cyan">École / Lab</span>
-                        <span class="badge badge-outline">Épreuve E5 Cyber</span>
-                    </div>
-                    <h4>Sécurisation Périmétrique avec Pare-feu IPFire</h4>
-                    <p>Déploiement d'une passerelle de sécurité IPFire, segmentation des zones (WAN, LAN, DMZ) et configuration des règles de filtrage réseau.</p>
-                    <div class="tech-tags">
-                        <span>IPFire</span><span>Firewalling</span><span>Segmentation</span>
-                    </div>
-                    <button class="btn-card" onclick="openProjectModal('prj5')">Voir les détails & preuves →</button>
-                </div>
-
-                <!-- PROJET 6 -->
-                <div class="bento-card project-card" data-category="ecole e4">
-                    <div class="project-top">
-                        <span class="badge badge-cyan">École / Lab</span>
-                        <span class="badge badge-outline">Épreuve E4</span>
-                    </div>
-                    <h4>Déploiement ITSM & Gestion d'Incidents sous GLPI</h4>
-                    <p>Installation d'un serveur GLPI pour centraliser l'inventaire du parc et structurer le support technique (Ticketing N1/N2) selon les bonnes pratiques ITIL.</p>
-                    <div class="tech-tags">
-                        <span>GLPI</span><span>Linux</span><span>Ticketing ITIL</span>
-                    </div>
-                    <button class="btn-card" onclick="openProjectModal('prj6')">Voir les détails & preuves →</button>
-                </div>
-                <!-- PROJET 7 : LEBONCOIN (SLAM / WEB) -->
-                <div class="bento-card project-card" data-category="ecole e4 slam">
-                    <div class="project-top">
-                        <span class="badge badge-cyan">École / Dev Web</span>
-                        <span class="badge badge-outline">E4 & Polyvalence SLAM</span>
-                    </div>
-                    <h4>Plateforme d'Annonces Type "Leboncoin"</h4>
-                    <p>Développement et hébergement d'une application web dynamique de petites annonces avec gestion de base de données et authentification.</p>
-                    <div class="tech-tags">
-                        <span>PHP / SQL</span><span>JavaScript</span><span>HTML / CSS</span>
-                    </div>
-                    <button class="btn-card" onclick="openProjectModal('prj7')">Voir les détails & preuves →</button>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==========================================
-             SECTION 5 : PARCOURS & CERTIFICATIONS
-        =========================================== -->
-        <section id="parcours" class="section-block">
-            <div class="section-header">
-                <div>
-                    <span class="section-tag">// ÉVOLUTION & RECONNAISSANCE</span>
-                    <h3>Parcours Professionnel & Certifications</h3>
-                </div>
-            </div>
-
-            <div class="timeline-Wrapper">
-                <!-- Timeline à gauche -->
-                <div class="bento-card timeline-card">
-                    <h4>Frise Chronologique</h4>
-                    <div class="timeline">
-                        <!-- 🔴 [À MODIFIER] : Mets tes vraies dates -->
-                        <div class="timeline-item">
-                            <span class="timeline-date">2024 - 2026 (En cours)</span>
-                            <h5>Coordinateur des Systèmes d'Information (Alternance)</h5>
-                            <p class="timeline-place">Groupe Renault — Périmètre de 3 Concessions</p>
-                            <p>Gestion de parc, support N2, réseau LAN/WAN, sécurité des accès et participation aux Codir d'établissements.</p>
-                        </div>
-
-                        <div class="timeline-item">
-                            <span class="timeline-date">2024 - 2026 (En cours)</span>
-                            <h5>BTS Services Informatiques aux Organisations (Option SISR)</h5>
-                            <p class="timeline-place">Spécialité Solutions d'Infrastructure, Systèmes et Réseaux</p>
-                            <p>Apprentissage approfondi de l'administration Windows/Linux, du routage dynamique (OSPF), de la virtualisation et de la cybersécurité.</p>
-                        </div>
+        <!-- =================================================================
+             SECTION 5 : PARCOURS & DÉVELOPPEMENT PROFESSIONNEL
+        ================================================================== -->
+        <section id="parcours" class="section section-alt">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <span class="section-eyebrow">04 / EXPÉRIENCE & FORMATION</span>
+                        <h2 class="section-title">Parcours & Engagements</h2>
                     </div>
                 </div>
 
-                <!-- Certifications & Compétences clés à droite -->
-                <div class="bento-card certs-card">
-                    <h4>Certifications & Objectifs</h4>
-                    <!-- 🔴 [À MODIFIER] : Ajuste selon les certifications que tu passes -->
-                    <div class="cert-list">
-                        <div class="cert-item">
-                            <span class="cert-status">🛡️</span>
-                            <div>
-                                <h5>MOOC SecNumAcadémie (ANSSI)</h5>
-                                <p>Sensibilisation à la cybersécurité et hygiène informatique.</p>
+                <div class="parcours-grid">
+                    <!-- Colonne Expérience & Formation -->
+                    <div class="surface-card">
+                        <h3 class="card-section-title">Expérience & Cursus</h3>
+                        <div class="timeline-clean">
+                            <!-- 🔴 [À MODIFIER] : Ajuste les dates selon ton calendrier exact -->
+                            <div class="timeline-entry">
+                                <div class="timeline-header">
+                                    <span class="timeline-role">Coordinateur des Systèmes d'Information (Alternance)</span>
+                                    <span class="timeline-period">2025 — 2027</span>
+                                </div>
+                                <span class="timeline-org">Groupe Renault</span>
+                                <p>Maintien en condition opérationnelle, support N2, gestion de parc (PSSoft), suivi des interventions LAN/WAN, gestion des habilitations et reporting au RSI Plaque.</p>
+                            </div>
+
+                            <div class="timeline-entry">
+                                <div class="timeline-header">
+                                    <span class="timeline-role">BTS Services Informatiques aux Organisations (Option SISR)</span>
+                                    <span class="timeline-period">2025 — 2027</span>
+                                </div>
+                                <span class="timeline-org">Spécialité Solutions d'Infrastructure, Systèmes et Réseaux</span>
+                                <p>Administration des systèmes Windows/Linux, architecture réseau (VLAN, routage OSPF), sécurisation périmétrique, virtualisation et conception d'applications web.</p>
                             </div>
                         </div>
-                        <div class="cert-item">
-                            <span class="cert-status">🌐</span>
-                            <div>
-                                <h5>Atelier RGPD (CNIL)</h5>
-                                <p>Protection des données personnelles et conformité SI.</p>
+                    </div>
+
+                    <!-- Colonne Certifications & Bonnes Pratiques -->
+                    <div class="surface-card">
+                        <h3 class="card-section-title">Conformité & Développement continu</h3>
+                        <!-- 🔴 [À MODIFIER] : Ajuste selon tes attestations et projets de lab -->
+                        <div class="credentials-list">
+                            <div class="credential-item">
+                                <div class="credential-dot"></div>
+                                <div>
+                                    <h4>Sensibilisation à la Cybersécurité (SecNumAcadémie — ANSSI)</h4>
+                                    <p>Application des recommandations de sécurité des systèmes d'information, gestion des mots de passe et sécurisation des postes.</p>
+                                </div>
                             </div>
-                        </div>
-                        <div class="cert-item">
-                            <span class="cert-status">⚡</span>
-                            <div>
-                                <h5>Homelab & Automatisation (En cours)</h5>
-                                <p>Pratique personnelle sur la supervision et l'administration système avancée.</p>
+
+                            <div class="credential-item">
+                                <div class="credential-dot"></div>
+                                <div>
+                                    <h4>Conformité RGPD & Gouvernance des accès</h4>
+                                    <p>Respect du principe de minimisation des données et contrôle strict des droits d'accès aux SI métiers lors des mouvements du personnel.</p>
+                                </div>
+                            </div>
+
+                            <div class="credential-item">
+                                <div class="credential-dot"></div>
+                                <div>
+                                    <h4>Laboratoire personnel (Homelab) & Veille Technologique</h4>
+                                    <p>Maquettage d'infrastructures virtualisées pour tester de nouvelles solutions d'administration, de supervision et de sécurité réseau.</p>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -440,54 +500,65 @@
 
     </main>
 
-    <!-- ==========================================
-         FENÊTRE MODALE (POP-UP DÉTAILS PROJETS)
-    =========================================== -->
-    <div id="project-modal" class="modal-overlay" onclick="closeProjectModal(event)">
-        <div class="modal-box">
-            <button class="modal-close" onclick="closeModalDirect()">✕</button>
-            <div id="modal-tags" class="badge-container"></div>
-            <h3 id="modal-title">Titre du projet</h3>
-            
-            <div class="modal-section">
-                <h5>📌 Contexte & Objectifs</h5>
-                <p id="modal-context"></p>
+    <!-- =================================================================
+         VOLET LATÉRAL DE DÉTAIL PROJET (SLIDE-OVER DRAWER)
+    ================================================================== -->
+    <div id="drawer-overlay" class="drawer-overlay" onclick="closeDrawer(event)">
+        <aside class="drawer-panel" aria-labelledby="drawer-title">
+            <div class="drawer-header">
+                <div id="drawer-badges" class="drawer-badges"></div>
+                <button type="button" class="drawer-close" onclick="closeDrawerDirect()" aria-label="Fermer le panneau">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
             </div>
 
-            <div class="modal-section">
-                <h5>⚙️ Réalisations techniques</h5>
-                <ul id="modal-tasks"></ul>
+            <div class="drawer-content">
+                <h3 id="drawer-title">Titre de la réalisation</h3>
+
+                <div class="drawer-block">
+                    <h4>Contexte & Enjeux</h4>
+                    <p id="drawer-context"></p>
+                </div>
+
+                <div class="drawer-block">
+                    <h4>Actions techniques réalisées</h4>
+                    <ul id="drawer-tasks" class="clean-list"></ul>
+                </div>
+
+                <div class="drawer-block">
+                    <h4>Compétences du référentiel BTS SIO mobilisées</h4>
+                    <div id="drawer-skills" class="tag-list"></div>
+                </div>
             </div>
 
-            <div class="modal-section">
-                <h5>✅ Compétences BTS SIO validées</h5>
-                <p id="modal-skills" class="accent-cyan"></p>
-            </div>
-
-            <div class="modal-footer">
-                <a id="modal-doc-link" href="#" target="_blank" class="btn-primary">
-                    📄 Consulter la documentation technique (PDF)
+            <div class="drawer-footer">
+                <a id="drawer-doc-link" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-full">
+                    <span>Consulter la documentation technique (PDF)</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
                 </a>
             </div>
-        </div>
+        </aside>
     </div>
 
-    <!-- ==========================================
-         PIED DE PAGE (FOOTER)
-    =========================================== -->
-    <footer>
-        <div class="container footer-flex">
-            <p>© 2026 Luka Ribeiro Da Costa — Portfolio BTS SIO SISR (Conforme RGPD)</p>
+    <!-- =================================================================
+         PIED DE PAGE (SOBRE & CONFORME RGPD)
+    ================================================================== -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-left">
+                <span class="brand-name">Luka Ribeiro Da Costa</span>
+                <p class="footer-copy">© 2026 — Portfolio professionnel BTS SIO SISR. Conception sobre et conforme RGPD.</p>
+            </div>
             <!-- 🔗 [LIENS À REMPLACER] -->
             <div class="footer-links">
-                <a href="https://www.linkedin.com/in/TON-PROFIL-ICI" target="_blank">LinkedIn</a>
-                <a href="https://github.com/TON-PSEUDO-ICI" target="_blank">GitHub</a>
+                <a href="https://www.linkedin.com/in/TON-PROFIL-ICI" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://github.com/TON-PSEUDO-ICI" target="_blank" rel="noopener">GitHub</a>
+                <a href="CV_Luka_Ribeiro.pdf" target="_blank" rel="noopener">CV (PDF)</a>
                 <a href="veille.html">Veille Technologique</a>
             </div>
         </div>
     </footer>
 
-    <!-- Connexion au fichier JavaScript -->
     <script src="script.js"></script>
 </body>
 </html>
